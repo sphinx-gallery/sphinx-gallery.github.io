@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sphinx_gallery.gen_gallery &#8212; Sphinx-Gallery 0.23.0.dev17+g024dd621e-git documentation</title>
+    <title>sphinx_gallery.gen_gallery &#8212; Sphinx-Gallery 0.23.0.dev18+g9082d1ea6-git documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=14a048fb"></script>
+    <script src="../../_static/documentation_options.js?v=5d97d6af"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev17+g024dd621e" />
+  <meta name="docsearch:version" content="0.23.0.dev18+g9082d1ea6" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -590,6 +590,7 @@
     <span class="c1"># setting via `sphinx-build -D` on command line</span>
     <span class="s2">"plot_gallery"</span><span class="p">:</span> <span class="s2">"True"</span><span class="p">,</span>
     <span class="s2">"download_all_examples"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"download_examples"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
     <span class="s2">"abort_on_example_error"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
     <span class="s2">"only_warn_on_example_error"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
     <span class="s2">"recommender"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"enable"</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
@@ -648,20 +649,18 @@
     <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_line_numbers_eval</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"per-block"</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Evaluate the ``line_numbers`` config.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_bool_or_str_eval</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">option</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Evaluate a config that is a bool or the one string `option`.</span>
 
-<span class="sd">    Like `_bool_eval`, but additionally accepts ``"per-block"``, and raises a</span>
+<span class="sd">    Like `_bool_eval`, but additionally accepts `option`, and raises a</span>
 <span class="sd">    `ConfigError` instead of a `NameError` for any other string.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">x</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"</span><span class="se">\"</span><span class="s2">'"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"per-block"</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">"per-block"</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">x</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"</span><span class="se">\"</span><span class="s2">'"</span><span class="p">)</span> <span class="o">==</span> <span class="n">option</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">option</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_bool_eval</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">NameError</span><span class="p">,</span> <span class="ne">SyntaxError</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"'line_numbers' must be a bool or 'per-block', got: </span><span class="si">{</span><span class="n">x</span><span class="si">!r}</span><span class="s2">"</span>
-        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">!r}</span><span class="s2"> must be a bool or </span><span class="si">{</span><span class="n">option</span><span class="si">!r}</span><span class="s2">, got: </span><span class="si">{</span><span class="n">x</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_update_gallery_conf_exclude_implicit_doc</span><span class="p">(</span><span class="n">gallery_conf</span><span class="p">:</span> <span class="n">GalleryConfig</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -896,7 +895,11 @@
     <span class="p">):</span>
         <span class="n">gallery_conf</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">_bool_eval</span><span class="p">(</span><span class="n">gallery_conf</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
 
-    <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"line_numbers"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_line_numbers_eval</span><span class="p">(</span><span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"line_numbers"</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">option</span> <span class="ow">in</span> <span class="p">(</span>
+        <span class="p">(</span><span class="s2">"download_examples"</span><span class="p">,</span> <span class="s2">"individual"</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"line_numbers"</span><span class="p">,</span> <span class="s2">"per-block"</span><span class="p">),</span>
+    <span class="p">):</span>
+        <span class="n">gallery_conf</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">_bool_or_str_eval</span><span class="p">(</span><span class="n">gallery_conf</span><span class="p">[</span><span class="n">key</span><span class="p">],</span> <span class="n">key</span><span class="p">,</span> <span class="n">option</span><span class="p">)</span>
 
     <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"default_role"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"source_suffix"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".rst"</span><span class="p">:</span> <span class="s2">"restructuredtext"</span><span class="p">}</span>
@@ -1024,6 +1027,23 @@
         <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"jupyterlite"</span><span class="p">],</span>
         <span class="n">app</span><span class="p">,</span>
     <span class="p">)</span>
+
+    <span class="c1"># 'download_all_examples' is the older spelling of 'individual', and is kept</span>
+    <span class="c1"># as the derived "write the gallery-wide zips" flag. Those zips collect the</span>
+    <span class="c1"># per-example files, and the interactive badges open the notebooks, so neither</span>
+    <span class="c1"># can exist without the per-example downloads.</span>
+    <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"download_examples"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"download_all_examples"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"download_all_examples"</span><span class="p">]:</span>
+        <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"download_examples"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"individual"</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"download_examples"</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"binder"</span><span class="p">]</span> <span class="ow">or</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"jupyterlite"</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span>
+                <span class="s2">"'download_examples': False does not write the example notebooks "</span>
+                <span class="s2">"that Binder and JupyterLite need, so it cannot be combined with "</span>
+                <span class="s2">"'binder' or 'jupyterlite'. Set 'binder': </span><span class="si">{}</span><span class="s2"> and 'jupyterlite': "</span>
+                <span class="s2">"None to disable them."</span>
+            <span class="p">)</span>
 
     <span class="c1"># css</span>
     <span class="n">_check_config_type</span><span class="p">(</span><span class="n">gallery_conf</span><span class="p">,</span> <span class="s2">"css"</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">),</span> <span class="n">str_to_list</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>

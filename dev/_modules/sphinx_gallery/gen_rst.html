@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sphinx_gallery.gen_rst &#8212; Sphinx-Gallery 0.23.0.dev17+g024dd621e-git documentation</title>
+    <title>sphinx_gallery.gen_rst &#8212; Sphinx-Gallery 0.23.0.dev18+g9082d1ea6-git documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=14a048fb"></script>
+    <script src="../../_static/documentation_options.js?v=5d97d6af"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev17+g024dd621e" />
+  <meta name="docsearch:version" content="0.23.0.dev18+g9082d1ea6" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -2233,17 +2233,18 @@
     <span class="p">)</span>
 
     <span class="n">save_thumbnail</span><span class="p">(</span><span class="n">image_path_template</span><span class="p">,</span> <span class="n">src_file</span><span class="p">,</span> <span class="n">script_vars</span><span class="p">,</span> <span class="n">file_conf</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">)</span>
-    <span class="n">files_to_zip</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">target_file</span><span class="p">)]</span>
 
-    <span class="k">if</span> <span class="n">target_file</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"notebook_extensions"</span><span class="p">]:</span>
-        <span class="n">example_nb</span> <span class="o">=</span> <span class="n">jupyter_notebook</span><span class="p">(</span><span class="n">script_blocks</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">,</span> <span class="n">target_dir</span><span class="p">)</span>
-        <span class="n">ipy_fname</span> <span class="o">=</span> <span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".ipynb.new"</span><span class="p">)</span>
-        <span class="n">save_notebook</span><span class="p">(</span><span class="n">example_nb</span><span class="p">,</span> <span class="n">ipy_fname</span><span class="p">)</span>
-        <span class="n">_replace_md5</span><span class="p">(</span><span class="n">ipy_fname</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"t"</span><span class="p">)</span>
-        <span class="n">files_to_zip</span> <span class="o">+=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".ipynb"</span><span class="p">))]</span>
+    <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"download_examples"</span><span class="p">]:</span>
+        <span class="n">files_to_zip</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">target_file</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">target_file</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"notebook_extensions"</span><span class="p">]:</span>
+            <span class="n">example_nb</span> <span class="o">=</span> <span class="n">jupyter_notebook</span><span class="p">(</span><span class="n">script_blocks</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">,</span> <span class="n">target_dir</span><span class="p">)</span>
+            <span class="n">ipy_fname</span> <span class="o">=</span> <span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".ipynb.new"</span><span class="p">)</span>
+            <span class="n">save_notebook</span><span class="p">(</span><span class="n">example_nb</span><span class="p">,</span> <span class="n">ipy_fname</span><span class="p">)</span>
+            <span class="n">_replace_md5</span><span class="p">(</span><span class="n">ipy_fname</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"t"</span><span class="p">)</span>
+            <span class="n">files_to_zip</span> <span class="o">+=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".ipynb"</span><span class="p">))]</span>
 
-    <span class="c1"># Produce the zip file of all sources</span>
-    <span class="n">zip_files</span><span class="p">(</span><span class="n">files_to_zip</span><span class="p">,</span> <span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".zip"</span><span class="p">),</span> <span class="n">target_dir</span><span class="p">)</span>
+        <span class="c1"># Produce the zip file of all sources</span>
+        <span class="n">zip_files</span><span class="p">(</span><span class="n">files_to_zip</span><span class="p">,</span> <span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".zip"</span><span class="p">),</span> <span class="n">target_dir</span><span class="p">)</span>
 
     <span class="c1"># Get names</span>
     <span class="n">out_vars</span><span class="p">[</span><span class="s2">"backrefs"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_get_backreferences</span><span class="p">(</span>
@@ -2271,19 +2272,20 @@
 <span class="s2">.. TO MAKE CHANGES, EDIT THE SOURCE PYTHON FILE:</span>
 <span class="s2">.. "</span><span class="si">{0}</span><span class="s2">"</span>
 <span class="s2">.. LINE NUMBERS ARE GIVEN BELOW.</span>
+<span class="si">{2}</span>
+<span class="s2">.. rst-class:: sphx-glr-example-title</span>
 
+<span class="s2">.. _sphx_glr_</span><span class="si">{1}</span><span class="s2">:</span>
+
+<span class="s2">"""</span>
+<span class="n">DOWNLOAD_NOTE</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">.. only:: html</span>
 
 <span class="s2">    .. note::</span>
 <span class="s2">        :class: sphx-glr-download-link-note</span>
 
-<span class="s2">        :ref:`Go to the end &lt;sphx_glr_download_</span><span class="si">{1}</span><span class="s2">&gt;`</span>
-<span class="s2">        to download the full example code</span><span class="si">{2}</span>
-
-<span class="s2">.. rst-class:: sphx-glr-example-title</span>
-
-<span class="s2">.. _sphx_glr_</span><span class="si">{1}</span><span class="s2">:</span>
-
+<span class="s2">        :ref:`Go to the end &lt;sphx_glr_download_</span><span class="si">{0}</span><span class="s2">&gt;`</span>
+<span class="s2">        to download the full example code</span><span class="si">{1}</span>
 <span class="s2">"""</span>
 <span class="n">RST_BLOCK_HEADER</span> <span class="o">=</span> <span class="s2">"""</span><span class="se">\</span>
 <span class="s2">.. GENERATED FROM PYTHON SOURCE LINES </span><span class="si">{0}</span><span class="s2">-</span><span class="si">{1}</span>
@@ -2435,9 +2437,11 @@
     <span class="k">elif</span> <span class="n">is_jupyterlite_enabled</span><span class="p">:</span>
         <span class="n">interactive_example_text</span> <span class="o">+=</span> <span class="s2">"JupyterLite."</span>
 
+    <span class="n">download_note</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"download_examples"</span><span class="p">]:</span>
+        <span class="n">download_note</span> <span class="o">=</span> <span class="n">DOWNLOAD_NOTE</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ref_fname</span><span class="p">,</span> <span class="n">interactive_example_text</span><span class="p">)</span>
     <span class="n">example_rst</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">EXAMPLE_HEADER</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">example_fname</span><span class="p">,</span> <span class="n">ref_fname</span><span class="p">,</span> <span class="n">interactive_example_text</span><span class="p">)</span>
-        <span class="o">+</span> <span class="n">example_rst</span>
+        <span class="n">EXAMPLE_HEADER</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">example_fname</span><span class="p">,</span> <span class="n">ref_fname</span><span class="p">,</span> <span class="n">download_note</span><span class="p">)</span> <span class="o">+</span> <span class="n">example_rst</span>
     <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">time_elapsed</span> <span class="o">&gt;</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"min_reported_time"</span><span class="p">]:</span>
@@ -2452,27 +2456,28 @@
     <span class="k">if</span> <span class="n">file_conf</span> <span class="ow">and</span> <span class="n">file_conf</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tags"</span><span class="p">):</span>
         <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">TAGS_CONTENT</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">tags</span><span class="o">=</span><span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">file_conf</span><span class="p">[</span><span class="s2">"tags"</span><span class="p">]))</span>
 
-    <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">DOWNLOAD_LINKS_HEADER</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ref_fname</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"download_examples"</span><span class="p">]:</span>
+        <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">DOWNLOAD_LINKS_HEADER</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ref_fname</span><span class="p">)</span>
 
-    <span class="n">save_notebook</span> <span class="o">=</span> <span class="n">example_file</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"notebook_extensions"</span><span class="p">]</span>
+        <span class="n">save_notebook</span> <span class="o">=</span> <span class="n">example_file</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"notebook_extensions"</span><span class="p">]</span>
 
-    <span class="c1"># Generate a binder URL if specified</span>
-    <span class="k">if</span> <span class="n">is_binder_enabled</span> <span class="ow">and</span> <span class="n">save_notebook</span><span class="p">:</span>
-        <span class="n">binder_badge_rst</span> <span class="o">=</span> <span class="n">gen_binder_rst</span><span class="p">(</span><span class="n">example_file</span><span class="p">,</span> <span class="n">binder_conf</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">)</span>
-        <span class="n">binder_badge_rst</span> <span class="o">=</span> <span class="n">indent</span><span class="p">(</span><span class="n">binder_badge_rst</span><span class="p">,</span> <span class="s2">"  "</span><span class="p">)</span>  <span class="c1"># need an extra two</span>
-        <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">binder_badge_rst</span>
+        <span class="c1"># Generate a binder URL if specified</span>
+        <span class="k">if</span> <span class="n">is_binder_enabled</span> <span class="ow">and</span> <span class="n">save_notebook</span><span class="p">:</span>
+            <span class="n">binder_badge_rst</span> <span class="o">=</span> <span class="n">gen_binder_rst</span><span class="p">(</span><span class="n">example_file</span><span class="p">,</span> <span class="n">binder_conf</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">)</span>
+            <span class="n">binder_badge_rst</span> <span class="o">=</span> <span class="n">indent</span><span class="p">(</span><span class="n">binder_badge_rst</span><span class="p">,</span> <span class="s2">"  "</span><span class="p">)</span>  <span class="c1"># need an extra two</span>
+            <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">binder_badge_rst</span>
 
-    <span class="k">if</span> <span class="n">is_jupyterlite_enabled</span> <span class="ow">and</span> <span class="n">save_notebook</span><span class="p">:</span>
-        <span class="n">jupyterlite_rst</span> <span class="o">=</span> <span class="n">gen_jupyterlite_rst</span><span class="p">(</span><span class="n">example_file</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">)</span>
-        <span class="n">jupyterlite_rst</span> <span class="o">=</span> <span class="n">indent</span><span class="p">(</span><span class="n">jupyterlite_rst</span><span class="p">,</span> <span class="s2">"  "</span><span class="p">)</span>  <span class="c1"># need an extra two</span>
-        <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">jupyterlite_rst</span>
+        <span class="k">if</span> <span class="n">is_jupyterlite_enabled</span> <span class="ow">and</span> <span class="n">save_notebook</span><span class="p">:</span>
+            <span class="n">jupyterlite_rst</span> <span class="o">=</span> <span class="n">gen_jupyterlite_rst</span><span class="p">(</span><span class="n">example_file</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">)</span>
+            <span class="n">jupyterlite_rst</span> <span class="o">=</span> <span class="n">indent</span><span class="p">(</span><span class="n">jupyterlite_rst</span><span class="p">,</span> <span class="s2">"  "</span><span class="p">)</span>  <span class="c1"># need an extra two</span>
+            <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">jupyterlite_rst</span>
 
-    <span class="k">if</span> <span class="n">save_notebook</span><span class="p">:</span>
-        <span class="n">ipynb_download_file</span> <span class="o">=</span> <span class="n">example_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".ipynb"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
-        <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">NOTEBOOK_DOWNLOAD</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ipynb_download_file</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">save_notebook</span><span class="p">:</span>
+            <span class="n">ipynb_download_file</span> <span class="o">=</span> <span class="n">example_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".ipynb"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
+            <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">NOTEBOOK_DOWNLOAD</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ipynb_download_file</span><span class="p">)</span>
 
-    <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">CODE_DOWNLOAD</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">example_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span>
-    <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">ZIP_DOWNLOAD</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">example_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".zip"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">CODE_DOWNLOAD</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">example_file</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">language</span><span class="p">)</span>
+        <span class="n">example_rst</span> <span class="o">+=</span> <span class="n">ZIP_DOWNLOAD</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">example_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".zip"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"recommender"</span><span class="p">][</span><span class="s2">"enable"</span><span class="p">]:</span>
         <span class="c1"># extract the filename without the extension</span>
