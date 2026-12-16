@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sphinx_gallery.gen_rst &#8212; Sphinx-Gallery 0.23.0.dev18+g9082d1ea6-git documentation</title>
+    <title>sphinx_gallery.gen_rst &#8212; Sphinx-Gallery 0.23.0.dev19+g9efb66a56-git documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=5d97d6af"></script>
+    <script src="../../_static/documentation_options.js?v=ce7521dd"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev18+g9082d1ea6" />
+  <meta name="docsearch:version" content="0.23.0.dev19+g9efb66a56" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -953,7 +953,7 @@
     <span class="k">del</span> <span class="n">thumbnail_number</span><span class="p">,</span> <span class="n">thumbnail_path</span><span class="p">,</span> <span class="n">image_path_template</span>
     <span class="n">thumbnail_image_path</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">_find_image_ext</span><span class="p">(</span><span class="n">image_path</span><span class="p">)</span>
     <span class="c1"># warn here rather than in the fallback below, which a cached thumb file skips</span>
-    <span class="k">if</span> <span class="n">thumbnail_path_used</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">thumbnail_image_path</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">thumbnail_path_used</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">thumbnail_image_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
             <span class="s2">"sphinx_gallery_thumbnail_path '</span><span class="si">%s</span><span class="s2">' not found for '</span><span class="si">%s</span><span class="s2">', "</span>
             <span class="s2">"using default thumbnail."</span><span class="p">,</span>
@@ -970,7 +970,7 @@
         <span class="s2">"failing_thumbnail"</span><span class="p">,</span> <span class="kc">True</span>
     <span class="p">):</span>
         <span class="n">img</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">glr_path_static</span><span class="p">())</span> <span class="o">/</span> <span class="s2">"broken_example.png"</span>
-    <span class="k">elif</span> <span class="n">Path</span><span class="p">(</span><span class="n">thumbnail_image_path</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="k">elif</span> <span class="n">thumbnail_image_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="n">img</span> <span class="o">=</span> <span class="n">thumbnail_image_path</span>
     <span class="k">elif</span> <span class="ow">not</span> <span class="n">thumb_file</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="c1"># create something to replace the thumbnail</span>
@@ -997,14 +997,13 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_gallery_header</span><span class="p">(</span>
-    <span class="n">dir_</span><span class="p">:</span> <span class="n">PathLikeStr</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">:</span> <span class="n">GalleryConfig</span><span class="p">,</span> <span class="n">raise_error</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">dir_</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">:</span> <span class="n">GalleryConfig</span><span class="p">,</span> <span class="n">raise_error</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Get gallery header from GALLERY_HEADER.[ext] or README.[ext] file.</span>
 
 <span class="sd">    Returns `None` if user supplied an index.rst or no gallery header file</span>
 <span class="sd">    found and `raise_error=False`.</span>
 <span class="sd">    """</span>
-    <span class="n">dir_</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">dir_</span><span class="p">)</span>
     <span class="c1"># First check if user supplies an index.rst and that index.rst is in the</span>
     <span class="c1"># copyfile regexp:</span>
     <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"copyfile_regex"</span><span class="p">],</span> <span class="s2">"index.rst"</span><span class="p">):</span>
@@ -1015,7 +1014,7 @@
     <span class="k">for</span> <span class="n">fname</span> <span class="ow">in</span> <span class="n">iter_gallery_header_filenames</span><span class="p">(</span><span class="n">gallery_conf</span><span class="p">):</span>
         <span class="n">fpth</span> <span class="o">=</span> <span class="n">dir_</span> <span class="o">/</span> <span class="n">fname</span>
         <span class="k">if</span> <span class="n">fpth</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
-            <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">fpth</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">fpth</span>
     <span class="k">if</span> <span class="n">raise_error</span><span class="p">:</span>
         <span class="n">extensions</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
             <span class="nb">sorted</span><span class="p">(</span>
@@ -1037,7 +1036,7 @@
     <span class="n">gallery_conf</span><span class="p">:</span> <span class="n">GalleryConfig</span><span class="p">,</span>
     <span class="n">user_index_rst</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
     <span class="n">is_subsection</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
-    <span class="n">target_dir</span><span class="p">:</span> <span class="n">PathLikeStr</span><span class="p">,</span>
+    <span class="n">target_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
     <span class="n">index_content</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">toctree_filenames</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -1048,7 +1047,6 @@
 <span class="sd">    """</span>
     <span class="n">index_path</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"nested_sections"</span><span class="p">]</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">user_index_rst</span> <span class="ow">and</span> <span class="n">is_subsection</span><span class="p">:</span>
-        <span class="n">target_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">target_dir</span><span class="p">)</span>
         <span class="n">index_path</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">target_dir</span> <span class="o">/</span> <span class="s2">"index.rst.new"</span><span class="p">)</span>
         <span class="n">head_ref</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">target_dir</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"src_dir"</span><span class="p">]))</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">index_path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="o">**</span><span class="n">_W_KW</span><span class="p">)</span> <span class="k">as</span> <span class="n">findex</span><span class="p">:</span>  <span class="c1"># type: ignore [call-overload]</span>
@@ -1064,13 +1062,11 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_copy_non_example_files</span><span class="p">(</span>
     <span class="n">gallery_conf</span><span class="p">:</span> <span class="n">GalleryConfig</span><span class="p">,</span>
-    <span class="n">src_dir</span><span class="p">:</span> <span class="n">PathLikeStr</span><span class="p">,</span>
-    <span class="n">header_fname</span><span class="p">:</span> <span class="n">PathLikeStr</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">target_dir</span><span class="p">:</span> <span class="n">PathLikeStr</span><span class="p">,</span>
+    <span class="n">src_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">header_fname</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">target_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Copy non-example files to `target_dir`."""</span>
-    <span class="n">src_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">src_dir</span><span class="p">)</span>
-    <span class="n">target_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">target_dir</span><span class="p">)</span>
     <span class="n">copyregex</span> <span class="o">=</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"copyfile_regex"</span><span class="p">]</span>
     <span class="k">if</span> <span class="n">copyregex</span><span class="p">:</span>
         <span class="n">listdir</span> <span class="o">=</span> <span class="p">[</span>
@@ -1078,7 +1074,7 @@
         <span class="p">]</span>
         <span class="k">if</span> <span class="n">header_fname</span><span class="p">:</span>
             <span class="c1"># Don't copy over the gallery_header file</span>
-            <span class="n">listdir</span> <span class="o">=</span> <span class="p">[</span><span class="n">fname</span> <span class="k">for</span> <span class="n">fname</span> <span class="ow">in</span> <span class="n">listdir</span> <span class="k">if</span> <span class="n">fname</span> <span class="o">!=</span> <span class="n">Path</span><span class="p">(</span><span class="n">header_fname</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
+            <span class="n">listdir</span> <span class="o">=</span> <span class="p">[</span><span class="n">fname</span> <span class="k">for</span> <span class="n">fname</span> <span class="ow">in</span> <span class="n">listdir</span> <span class="k">if</span> <span class="n">fname</span> <span class="o">!=</span> <span class="n">header_fname</span><span class="o">.</span><span class="n">name</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">fname</span> <span class="ow">in</span> <span class="n">listdir</span><span class="p">:</span>
             <span class="n">src_file</span> <span class="o">=</span> <span class="n">src_dir</span> <span class="o">/</span> <span class="n">fname</span>
             <span class="n">target_file</span> <span class="o">=</span> <span class="n">target_dir</span> <span class="o">/</span> <span class="n">fname</span>
@@ -1086,7 +1082,7 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_split_parallel</span><span class="p">(</span>
-    <span class="n">sorted_listdir</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">src_dir</span><span class="p">:</span> <span class="n">PathLikeStr</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">:</span> <span class="n">GalleryConfig</span>
+    <span class="n">sorted_listdir</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">src_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">:</span> <span class="n">GalleryConfig</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""Split examples into those that opt out of parallel execution, and the rest.</span>
 
@@ -1096,7 +1092,7 @@
     <span class="n">parallel_listdir</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">fname</span> <span class="ow">in</span> <span class="n">sorted_listdir</span><span class="p">:</span>
         <span class="n">parser</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_get_parser</span><span class="p">(</span><span class="n">fname</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">)</span>
-        <span class="n">src_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">src_dir</span><span class="p">,</span> <span class="n">fname</span><span class="p">))</span>
+        <span class="n">src_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">src_dir</span> <span class="o">/</span> <span class="n">fname</span><span class="p">))</span>
         <span class="c1"># full parse rather than a cheaper regex over the file, so that we see exactly</span>
         <span class="c1"># the same file_conf as `generate_file_rst` (e.g. docstrings are excluded)</span>
         <span class="n">file_conf</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">split_code_and_text_blocks</span><span class="p">(</span><span class="n">src_file</span><span class="p">,</span> <span class="n">return_node</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
@@ -1244,7 +1240,8 @@
     <span class="n">results_by_fname</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">serial_listdir</span> <span class="o">+</span> <span class="n">parallel_listdir</span><span class="p">,</span> <span class="n">results</span><span class="p">))</span>
     <span class="k">for</span> <span class="n">fname</span> <span class="ow">in</span> <span class="n">sorted_listdir</span><span class="p">:</span>
         <span class="n">intro</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">mem</span><span class="p">),</span> <span class="n">out_vars</span> <span class="o">=</span> <span class="n">results_by_fname</span><span class="p">[</span><span class="n">fname</span><span class="p">]</span>
-        <span class="n">src_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">src_dir</span><span class="p">,</span> <span class="n">fname</span><span class="p">))</span>
+        <span class="c1"># str: a key of the gallery_conf dicts below and a field of ExampleCost</span>
+        <span class="n">src_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">src_dir</span> <span class="o">/</span> <span class="n">fname</span><span class="p">)</span>
         <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"titles"</span><span class="p">][</span><span class="n">src_file</span><span class="p">]</span> <span class="o">=</span> <span class="n">title</span>
         <span class="c1"># n.b. non-executable files have none of these three variables defined,</span>
         <span class="c1"># so the last conditional must be "elif" not just "else"</span>
@@ -2135,6 +2132,8 @@
 <span class="sd">            Formatted string of the exception.</span>
 <span class="sd">    """</span>
     <span class="n">target_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">target_dir</span><span class="p">)</span>
+    <span class="c1"># str: matched against filename_pattern and handed to user code as</span>
+    <span class="c1"># block_vars["src_file"]</span>
     <span class="n">src_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">src_dir</span><span class="p">,</span> <span class="n">fname</span><span class="p">))</span>
     <span class="n">out_vars</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="n">target_file</span> <span class="o">=</span> <span class="n">target_dir</span> <span class="o">/</span> <span class="n">fname</span>
@@ -2172,7 +2171,7 @@
 
     <span class="n">base_image_name</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span><span class="o">.</span><span class="n">stem</span>
     <span class="n">image_fname</span> <span class="o">=</span> <span class="s2">"sphx_glr_"</span> <span class="o">+</span> <span class="n">base_image_name</span> <span class="o">+</span> <span class="s2">"_</span><span class="si">{0:03}</span><span class="s2">.png"</span>
-    <span class="n">image_path_template</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">image_dir</span> <span class="o">/</span> <span class="n">image_fname</span><span class="p">)</span>
+    <span class="n">image_path_template</span> <span class="o">=</span> <span class="n">image_dir</span> <span class="o">/</span> <span class="n">image_fname</span>
 
     <span class="n">script_vars</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"execute_script"</span><span class="p">:</span> <span class="n">executable</span><span class="p">,</span>
@@ -2235,13 +2234,13 @@
     <span class="n">save_thumbnail</span><span class="p">(</span><span class="n">image_path_template</span><span class="p">,</span> <span class="n">src_file</span><span class="p">,</span> <span class="n">script_vars</span><span class="p">,</span> <span class="n">file_conf</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"download_examples"</span><span class="p">]:</span>
-        <span class="n">files_to_zip</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">target_file</span><span class="p">)]</span>
+        <span class="n">files_to_zip</span> <span class="o">=</span> <span class="p">[</span><span class="n">target_file</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">target_file</span><span class="o">.</span><span class="n">suffix</span> <span class="ow">in</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"notebook_extensions"</span><span class="p">]:</span>
             <span class="n">example_nb</span> <span class="o">=</span> <span class="n">jupyter_notebook</span><span class="p">(</span><span class="n">script_blocks</span><span class="p">,</span> <span class="n">gallery_conf</span><span class="p">,</span> <span class="n">target_dir</span><span class="p">)</span>
             <span class="n">ipy_fname</span> <span class="o">=</span> <span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".ipynb.new"</span><span class="p">)</span>
             <span class="n">save_notebook</span><span class="p">(</span><span class="n">example_nb</span><span class="p">,</span> <span class="n">ipy_fname</span><span class="p">)</span>
             <span class="n">_replace_md5</span><span class="p">(</span><span class="n">ipy_fname</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"t"</span><span class="p">)</span>
-            <span class="n">files_to_zip</span> <span class="o">+=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".ipynb"</span><span class="p">))]</span>
+            <span class="n">files_to_zip</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".ipynb"</span><span class="p">))</span>
 
         <span class="c1"># Produce the zip file of all sources</span>
         <span class="n">zip_files</span><span class="p">(</span><span class="n">files_to_zip</span><span class="p">,</span> <span class="n">target_file</span><span class="o">.</span><span class="n">with_suffix</span><span class="p">(</span><span class="s2">".zip"</span><span class="p">),</span> <span class="n">target_dir</span><span class="p">)</span>
@@ -2578,7 +2577,9 @@
             <span class="n">which</span><span class="p">[</span><span class="n">wi</span><span class="p">]</span> <span class="o">=</span> <span class="n">what</span>
         <span class="c1"># make sure classes get instantiated (so they become callable)</span>
         <span class="k">if</span> <span class="n">key</span> <span class="o">==</span> <span class="s2">"within_subsection_order"</span> <span class="ow">and</span> <span class="n">inspect</span><span class="o">.</span><span class="n">isclass</span><span class="p">(</span><span class="n">what</span><span class="p">):</span>
-            <span class="n">what</span> <span class="o">=</span> <span class="n">what</span><span class="p">(</span><span class="n">src_dir</span><span class="p">)</span>
+            <span class="c1"># user classes have always been given a str here, and may do string</span>
+            <span class="c1"># operations on it</span>
+            <span class="n">what</span> <span class="o">=</span> <span class="n">what</span><span class="p">(</span><span class="kc">None</span> <span class="k">if</span> <span class="n">src_dir</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">src_dir</span><span class="p">))</span>
             <span class="n">which</span><span class="p">[</span><span class="n">wi</span><span class="p">]</span> <span class="o">=</span> <span class="n">what</span>
         <span class="k">if</span> <span class="n">inspect</span><span class="o">.</span><span class="n">isclass</span><span class="p">(</span><span class="n">what</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">ConfigError</span><span class="p">(</span>

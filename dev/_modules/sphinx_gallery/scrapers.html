@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sphinx_gallery.scrapers &#8212; Sphinx-Gallery 0.23.0.dev18+g9082d1ea6-git documentation</title>
+    <title>sphinx_gallery.scrapers &#8212; Sphinx-Gallery 0.23.0.dev19+g9efb66a56-git documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=5d97d6af"></script>
+    <script src="../../_static/documentation_options.js?v=ce7521dd"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev18+g9082d1ea6" />
+  <meta name="docsearch:version" content="0.23.0.dev19+g9efb66a56" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -858,7 +858,7 @@
 <span class="n">_KNOWN_IMG_EXTS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"png"</span><span class="p">,</span> <span class="s2">"svg"</span><span class="p">,</span> <span class="s2">"jpg"</span><span class="p">,</span> <span class="s2">"gif"</span><span class="p">,</span> <span class="s2">"webp"</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_find_image_ext</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLikeStr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_image_ext</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">PathLikeStr</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Path</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Find an image, tolerant of different file extensions."""</span>
     <span class="c1"># Append rather than with_suffix(): once the image extension is gone, any dot left</span>
     <span class="c1"># in the example name (e.g. "optuna.visualization.plot_timeline") looks like one</span>
@@ -868,7 +868,7 @@
             <span class="k">break</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">ext</span> <span class="o">=</span> <span class="s2">"png"</span>
-    <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">ext</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">ext</span><span class="si">}</span><span class="s2">"</span><span class="p">),</span> <span class="n">ext</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="save_figures">
@@ -909,7 +909,7 @@
             <span class="n">current_path</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_find_image_ext</span><span class="p">(</span>
                 <span class="n">image_path_iterator</span><span class="o">.</span><span class="n">paths</span><span class="p">[</span><span class="n">prev_count</span> <span class="o">+</span> <span class="n">ii</span><span class="p">]</span>
             <span class="p">)</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">current_path</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">current_path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
                 <span class="k">raise</span> <span class="n">ExtensionError</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"Scraper </span><span class="si">{</span><span class="n">scraper</span><span class="si">}</span><span class="s2"> did not produce expected image:</span><span class="se">\n</span><span class="si">{</span><span class="n">current_path</span><span class="si">}</span><span class="s2">"</span>
                 <span class="p">)</span>
