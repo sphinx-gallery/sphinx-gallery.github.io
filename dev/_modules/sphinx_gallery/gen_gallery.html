@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sphinx_gallery.gen_gallery &#8212; Sphinx-Gallery 0.23.0.dev19+g9efb66a56-git documentation</title>
+    <title>sphinx_gallery.gen_gallery &#8212; Sphinx-Gallery 0.23.0.dev21+gf8c8ed25f-git documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=ce7521dd"></script>
+    <script src="../../_static/documentation_options.js?v=146e712a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev19+g9efb66a56" />
+  <meta name="docsearch:version" content="0.23.0.dev21+gf8c8ed25f" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1394,9 +1394,15 @@
                 <span class="n">has_subsection_header</span> <span class="o">=</span> <span class="kc">False</span>
                 <span class="k">if</span> <span class="n">subsection_index_content</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"nested_sections"</span><span class="p">]:</span>
-                        <span class="c1"># Filter tags to prevent tag duplication as subsection headers</span>
-                        <span class="c1"># are included in both root index and subsection index files</span>
-                        <span class="n">indexst</span> <span class="o">+=</span> <span class="n">_filter_tags</span><span class="p">(</span><span class="n">subsection_index_content</span><span class="p">)</span>
+                        <span class="c1"># These builders inline the subsection indexes through the</span>
+                        <span class="c1"># toctree. Copying their headings here would duplicate them.</span>
+                        <span class="k">if</span> <span class="n">gallery_conf</span><span class="p">[</span><span class="s2">"builder_name"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span>
+                            <span class="s2">"latex"</span><span class="p">,</span>
+                            <span class="s2">"man"</span><span class="p">,</span>
+                            <span class="s2">"singlehtml"</span><span class="p">,</span>
+                            <span class="s2">"texinfo"</span><span class="p">,</span>
+                        <span class="p">):</span>
+                            <span class="n">indexst</span> <span class="o">+=</span> <span class="n">_filter_tags</span><span class="p">(</span><span class="n">subsection_index_content</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">indexst</span> <span class="o">+=</span> <span class="n">subsection_index_content</span>
                     <span class="n">has_subsection_header</span> <span class="o">=</span> <span class="kc">True</span>

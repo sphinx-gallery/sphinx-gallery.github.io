@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Configuration &#8212; Sphinx-Gallery 0.23.0.dev19+g9efb66a56-git documentation</title>
+    <title>Configuration &#8212; Sphinx-Gallery 0.23.0.dev21+gf8c8ed25f-git documentation</title>
   
   
   
@@ -47,7 +47,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=ce7521dd"></script>
+    <script src="_static/documentation_options.js?v=146e712a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev19+g9efb66a56" />
+  <meta name="docsearch:version" content="0.23.0.dev21+gf8c8ed25f" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -948,6 +948,39 @@ This could be done from the command line, for example:</p>
 </div>
 <p>This command will cause any examples matching the filename pattern
 <code class="docutils literal notranslate"><span class="pre">'my_example_name'</span></code> to be rebuilt, regardless of their MD5 hashes.</p>
+</section>
+<section id="checking-example-output-in-a-documentation-build">
+<span id="checking-example-output"></span><h2>Checking example output in a documentation build<a class="headerlink" href="#checking-example-output-in-a-documentation-build" title="Link to this heading">#</a></h2>
+<p>If a project needs to check the output shown for one of its examples,
+register a callback for Sphinx’s <code class="docutils literal notranslate"><span class="pre">builder-inited</span></code> event in <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>.
+Sphinx-Gallery generates the example pages at the default priority of 500;
+a callback at priority 600 can inspect them before Sphinx reads them.</p>
+<p>For example, suppose <code class="docutils literal notranslate"><span class="pre">plot_checksum.py</span></code> prints <code class="docutils literal notranslate"><span class="pre">checksum:</span> <span class="pre">42</span></code> in its
+first output block and the gallery is generated in <code class="docutils literal notranslate"><span class="pre">auto_examples</span></code>.
+This check fails the build if the generated page is missing or if that
+output block has changed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sphinx.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">SphinxError</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_example_output</span><span class="p">(</span><span class="n">app</span><span class="p">):</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">app</span><span class="o">.</span><span class="n">srcdir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"auto_examples"</span> <span class="o">/</span> <span class="s2">"plot_checksum.rst"</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">page</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">SphinxError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Missing generated example: </span><span class="si">{</span><span class="n">page</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">rst</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">output</span> <span class="o">=</span> <span class="n">rst</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">".. rst-class:: sphx-glr-script-out</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">first_block</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">.. "</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"checksum: 42"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">first_block</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()):</span>
+        <span class="k">raise</span> <span class="n">SphinxError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unexpected checksum output in </span><span class="si">{</span><span class="n">page</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="n">app</span><span class="p">):</span>
+    <span class="n">app</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"builder-inited"</span><span class="p">,</span> <span class="n">check_example_output</span><span class="p">,</span> <span class="n">priority</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If <code class="docutils literal notranslate"><span class="pre">conf.py</span></code> already defines <code class="docutils literal notranslate"><span class="pre">setup</span></code>, add the <code class="docutils literal notranslate"><span class="pre">app.connect</span></code> call to
+that function. This is a check of the generated documentation, not a general
+test runner. Configure CI to <a class="reference internal" href="#run-stale-examples"><span class="std std-ref">rerun unchanged examples</span></a>
+when the check must exercise changes in an imported library or input data.</p>
 </section>
 <section id="passing-command-line-arguments-to-example-scripts">
 <span id="reset-argv"></span><h2>Passing command line arguments to example scripts<a class="headerlink" href="#passing-command-line-arguments-to-example-scripts" title="Link to this heading">#</a></h2>
@@ -3356,6 +3389,7 @@ in HTML documents might not render correctly, specifically <code class="docutils
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manage-multiple-galleries">Manage multiple galleries</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parsing-and-executing-examples-via-matching-patterns">Parsing and executing examples via matching patterns</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rerunning-stale-examples">Rerunning stale examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-example-output-in-a-documentation-build">Checking example output in a documentation build</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#passing-command-line-arguments-to-example-scripts">Passing command line arguments to example scripts</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-gallery-subsections">Sorting gallery subsections</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sorting-gallery-examples">Sorting gallery examples</a></li>
