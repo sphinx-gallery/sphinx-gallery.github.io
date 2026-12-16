@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Configuration &#8212; Sphinx-Gallery 0.23.0.dev21+gf8c8ed25f-git documentation</title>
+    <title>Configuration &#8212; Sphinx-Gallery 0.23.0.dev22+gd1ac074f3-git documentation</title>
   
   
   
@@ -47,7 +47,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=146e712a"></script>
+    <script src="_static/documentation_options.js?v=ead7ec28"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev21+gf8c8ed25f" />
+  <meta name="docsearch:version" content="0.23.0.dev22+gd1ac074f3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -580,6 +580,7 @@ and <code class="docutils literal notranslate"><span class="pre">inspect_global_
 <li><p><code class="docutils literal notranslate"><span class="pre">remove_config_comments</span></code> (<a class="reference internal" href="#removing-config-comments"><span class="std std-ref">Removing config comments</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">show_signature</span></code> (<a class="reference internal" href="#show-signature"><span class="std std-ref">Show signature</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">download_examples</span></code> (<a class="reference internal" href="#disable-example-downloads"><span class="std std-ref">Disabling the download links</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">css</span></code> (<a class="reference internal" href="#choosing-css-files"><span class="std std-ref">Choosing which CSS files to load</span></a>)</p></li>
 </ul>
 <p><strong>Miscellaneous</strong></p>
 <ul class="simple">
@@ -2973,6 +2974,36 @@ The following CSS would display the images at 250x250px instead of the default
 prevent unnecessary over-sampling.</p>
 </div>
 </section>
+<section id="choosing-which-css-files-to-load">
+<span id="choosing-css-files"></span><h2>Choosing which CSS files to load<a class="headerlink" href="#choosing-which-css-files-to-load" title="Link to this heading">#</a></h2>
+<p>Sphinx-Gallery ships its styling as several CSS files, and by default adds all
+of them to every HTML page. The <code class="docutils literal notranslate"><span class="pre">css</span></code> configuration selects which of them are
+added. It takes a list or tuple of names, each of which must be one of:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'sg_gallery'</span></code>: the core gallery styles (thumbnails, example output,
+download buttons, code links, tags, etc.).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'sg_gallery-binder'</span></code>: the Binder and JupyterLite badges
+(see <a class="reference internal" href="#binder-links"><span class="std std-ref">Generate Binder links for gallery notebooks (experimental)</span></a> and <a class="reference internal" href="#jupyterlite"><span class="std std-ref">Generate JupyterLite links for gallery notebooks (experimental)</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'sg_gallery-dataframe'</span></code>: tables produced by the HTML representation of
+pandas dataframes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'sg_gallery-rendered-html'</span></code>: other captured HTML output
+(see <a class="reference internal" href="#capture-repr"><span class="std std-ref">Controlling what output is captured</span></a>).</p></li>
+</ul>
+<p>The default is all four,
+<code class="docutils literal notranslate"><span class="pre">('sg_gallery',</span> <span class="pre">'sg_gallery-binder',</span> <span class="pre">'sg_gallery-dataframe',</span> <span class="pre">'sg_gallery-rendered-html')</span></code>.
+Any other name raises an error. For example, if your theme already styles
+dataframes and HTML output, you could load only the core gallery styles:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">sphinx_gallery_conf</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="o">...</span>
+    <span class="s1">'css'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'sg_gallery'</span><span class="p">],</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>An empty list loads none of them, so all styling is left to your own CSS.
+To change individual styles rather than drop a whole file, see
+<a class="reference internal" href="#setting-thumbnail-size"><span class="std std-ref">Setting gallery thumbnail size</span></a> for an example of overriding the defaults with
+your own CSS file.</p>
+</section>
 <section id="minimal-reported-time">
 <span id="min-reported-time"></span><h2>Minimal reported time<a class="headerlink" href="#minimal-reported-time" title="Link to this heading">#</a></h2>
 <p>By default, Sphinx-Gallery logs and embeds in the html output the time it took
@@ -3462,6 +3493,7 @@ in HTML documents might not render correctly, specifically <code class="docutils
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-the-example-recommender-system">Enabling the example recommender system</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-gallery-thumbnail-size">Setting gallery thumbnail size</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-which-css-files-to-load">Choosing which CSS files to load</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minimal-reported-time">Minimal reported time</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#write-computation-times">Write computation times</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#showing-memory-consumption">Showing memory consumption</a></li>
