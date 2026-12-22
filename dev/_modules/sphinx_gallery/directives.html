@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sphinx_gallery.directives &#8212; Sphinx-Gallery 0.23.0.dev23+g62e3d5f63-git documentation</title>
+    <title>sphinx_gallery.directives &#8212; Sphinx-Gallery 0.23.0.dev25+g3289bb70a-git documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=c6f03d9b"></script>
+    <script src="../../_static/documentation_options.js?v=947e0ac3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev23+g62e3d5f63" />
+  <meta name="docsearch:version" content="0.23.0.dev25+g3289bb70a" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -609,7 +609,8 @@
             <span class="k">raise</span> <span class="bp">self</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">" directive disabled.'</span><span class="p">)</span>
 
         <span class="c1"># Retrieve the backreferences directory</span>
-        <span class="n">config</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">config</span>
+        <span class="n">env</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">settings</span><span class="o">.</span><span class="n">env</span>
+        <span class="n">config</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">config</span>
         <span class="n">backreferences_dir</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">sphinx_gallery_conf</span><span class="p">[</span><span class="s2">"backreferences_dir"</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">backreferences_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
@@ -683,8 +684,6 @@
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">file_paths</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">return</span> <span class="p">[]</span>
 
-        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">THUMBNAIL_PARENT_DIV</span><span class="p">)</span>
-
         <span class="c1"># sort on the file path</span>
         <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">sphinx_gallery_conf</span><span class="p">[</span><span class="s2">"minigallery_sort_order"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">sortkey</span> <span class="o">=</span> <span class="kc">None</span>
@@ -701,18 +700,17 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="n">sorted_items</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">file_paths</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
 
+        <span class="n">current_doc</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">env</span><span class="o">.</span><span class="n">docname</span><span class="p">)</span>
+        <span class="n">thumbnails</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">path_info</span> <span class="ow">in</span> <span class="n">sorted_items</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">path_info</span><span class="o">.</span><span class="n">intro</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">thumbnail</span> <span class="o">=</span> <span class="n">_thumbnail_div</span><span class="p">(</span>
-                    <span class="n">path_info</span><span class="o">.</span><span class="n">target_dir</span><span class="p">,</span>
-                    <span class="n">src_dir</span><span class="p">,</span>
-                    <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-                    <span class="n">path_info</span><span class="o">.</span><span class="n">intro</span><span class="p">,</span>
-                    <span class="n">path_info</span><span class="o">.</span><span class="n">title</span><span class="p">,</span>
-                <span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">target_dir</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_target_dir</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">src_dir</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">path_info</span><span class="o">.</span><span class="n">arg</span><span class="p">)</span>
-                <span class="c1"># Get thumbnail</span>
+            <span class="n">target_dir</span> <span class="o">=</span> <span class="n">path_info</span><span class="o">.</span><span class="n">target_dir</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_target_dir</span><span class="p">(</span>
+                <span class="n">config</span><span class="p">,</span> <span class="n">src_dir</span><span class="p">,</span> <span class="n">path</span><span class="p">,</span> <span class="n">path_info</span><span class="o">.</span><span class="n">arg</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">relpath</span><span class="p">(</span><span class="n">target_dir</span><span class="p">,</span> <span class="n">src_dir</span><span class="p">),</span> <span class="n">path</span><span class="o">.</span><span class="n">stem</span><span class="p">)</span> <span class="o">==</span> <span class="n">current_doc</span><span class="p">:</span>
+                <span class="k">continue</span>
+
+            <span class="n">intro</span><span class="p">,</span> <span class="n">title</span> <span class="o">=</span> <span class="n">path_info</span><span class="o">.</span><span class="n">intro</span><span class="p">,</span> <span class="n">path_info</span><span class="o">.</span><span class="n">title</span>
+            <span class="k">if</span> <span class="n">intro</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="c1"># TODO: ideally we would not need to parse file (again) here</span>
                 <span class="n">_</span><span class="p">,</span> <span class="n">script_blocks</span> <span class="o">=</span> <span class="n">split_code_and_text_blocks</span><span class="p">(</span>
                     <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">return_node</span><span class="o">=</span><span class="kc">False</span>
@@ -720,10 +718,14 @@
                 <span class="n">intro</span><span class="p">,</span> <span class="n">title</span> <span class="o">=</span> <span class="n">extract_intro_and_title</span><span class="p">(</span>
                     <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">),</span> <span class="n">script_blocks</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">content</span>
                 <span class="p">)</span>
+            <span class="n">thumbnails</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">_thumbnail_div</span><span class="p">(</span><span class="n">target_dir</span><span class="p">,</span> <span class="n">src_dir</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">intro</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span>
+            <span class="p">)</span>
 
-                <span class="n">thumbnail</span> <span class="o">=</span> <span class="n">_thumbnail_div</span><span class="p">(</span><span class="n">target_dir</span><span class="p">,</span> <span class="n">src_dir</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">intro</span><span class="p">,</span> <span class="n">title</span><span class="p">)</span>
-            <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">thumbnail</span><span class="p">)</span>
-
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">thumbnails</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[]</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">THUMBNAIL_PARENT_DIV</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">thumbnails</span><span class="p">)</span>
         <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">THUMBNAIL_PARENT_DIV_CLOSE</span><span class="p">)</span>
         <span class="n">text</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
         <span class="n">include_lines</span> <span class="o">=</span> <span class="n">statemachine</span><span class="o">.</span><span class="n">string2lines</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">convert_whitespace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
