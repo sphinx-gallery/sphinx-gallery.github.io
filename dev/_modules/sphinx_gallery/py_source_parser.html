@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sphinx_gallery.py_source_parser &#8212; Sphinx-Gallery 0.23.0.dev25+g3289bb70a-git documentation</title>
+    <title>sphinx_gallery.py_source_parser &#8212; Sphinx-Gallery 0.23.0.dev26+gc1e8f50bb-git documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=947e0ac3"></script>
+    <script src="../../_static/documentation_options.js?v=a4c82472"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev25+g3289bb70a" />
+  <meta name="docsearch:version" content="0.23.0.dev26+gc1e8f50bb" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -479,8 +479,9 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">tokenize</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bisect</span><span class="w"> </span><span class="kn">import</span> <span class="n">bisect_right</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">namedtuple</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">BytesIO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">io</span><span class="w"> </span><span class="kn">import</span> <span class="n">BytesIO</span><span class="p">,</span> <span class="n">StringIO</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">textwrap</span><span class="w"> </span><span class="kn">import</span> <span class="n">dedent</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">overload</span>
@@ -637,6 +638,21 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_column0_comment_rows</span><span class="p">(</span><span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the 1-based rows where a comment token starts in column 0.</span>
+
+<span class="sd">    Returns None if the content cannot be tokenized.</span>
+<span class="sd">    """</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">tk</span> <span class="ow">in</span> <span class="n">tokenize</span><span class="o">.</span><span class="n">generate_tokens</span><span class="p">(</span><span class="n">StringIO</span><span class="p">(</span><span class="n">content</span><span class="p">)</span><span class="o">.</span><span class="n">readline</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">tk</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">tokenize</span><span class="o">.</span><span class="n">COMMENT</span> <span class="ow">and</span> <span class="n">tk</span><span class="o">.</span><span class="n">start</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">tk</span><span class="o">.</span><span class="n">start</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="k">except</span> <span class="p">(</span><span class="n">tokenize</span><span class="o">.</span><span class="n">TokenError</span><span class="p">,</span> <span class="ne">SyntaxError</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">rows</span>
+
+
 <span class="n">Block</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">"Block"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"type"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">,</span> <span class="s2">"lineno"</span><span class="p">])</span>
 <span class="c1"># Double comments to make mypy not error out on this notation</span>
 <span class="c1">## type: "text" or "code"</span>
@@ -695,8 +711,24 @@
     <span class="p">)</span>
     <span class="n">sub_pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">"^#"</span><span class="p">,</span> <span class="n">flags</span><span class="o">=</span><span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">)</span>
 
+    <span class="n">comment_rows</span> <span class="o">=</span> <span class="n">_column0_comment_rows</span><span class="p">(</span><span class="n">rest_of_content</span><span class="p">)</span>
+    <span class="n">line_starts</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">end</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">rest_of_content</span><span class="p">)]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_headers</span><span class="p">():</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">while</span> <span class="n">match</span> <span class="o">:=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">rest_of_content</span><span class="p">,</span> <span class="n">pos</span><span class="p">):</span>
+            <span class="n">row</span> <span class="o">=</span> <span class="n">bisect_right</span><span class="p">(</span><span class="n">line_starts</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>
+            <span class="k">if</span> <span class="n">comment_rows</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">comment_rows</span><span class="p">:</span>
+                <span class="k">yield</span> <span class="n">match</span>
+                <span class="n">pos</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>  <span class="c1"># the marker is string content, not a comment</span>
+                <span class="n">nxt</span> <span class="o">=</span> <span class="n">rest_of_content</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>
+                <span class="k">if</span> <span class="n">nxt</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+                    <span class="k">break</span>
+                <span class="n">pos</span> <span class="o">=</span> <span class="n">nxt</span> <span class="o">+</span> <span class="mi">1</span>
+
     <span class="n">pos_so_far</span> <span class="o">=</span> <span class="mi">0</span>
-    <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">rest_of_content</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">_headers</span><span class="p">():</span>
         <span class="n">code_block_content</span> <span class="o">=</span> <span class="n">rest_of_content</span><span class="p">[</span><span class="n">pos_so_far</span> <span class="p">:</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">()]</span>
         <span class="k">if</span> <span class="n">code_block_content</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
             <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Block</span><span class="p">(</span><span class="s2">"code"</span><span class="p">,</span> <span class="n">code_block_content</span><span class="p">,</span> <span class="n">lineno</span><span class="p">))</span>
