@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sphinx_gallery.backreferences &#8212; Sphinx-Gallery 0.23.0.dev30+g489f7505f-git documentation</title>
+    <title>sphinx_gallery.backreferences &#8212; Sphinx-Gallery 0.23.0.dev31+gafa79d196-git documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel=preload as=script href="../../_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
 <link rel=preload as=script href="../../_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
-    <script src="../../_static/documentation_options.js?v=869f2db0"></script>
+    <script src="../../_static/documentation_options.js?v=756e1b62"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.23.0.dev30+g489f7505f" />
+  <meta name="docsearch:version" content="0.23.0.dev31+gafa79d196" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -494,6 +494,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">NamedTuple</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">sphinx.util</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">docutils.parsers.rst.directives.images</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sphinx.errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtensionError</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">._dummy</span><span class="w"> </span><span class="kn">import</span> <span class="n">DummyClass</span>  <span class="c1"># noqa: F401</span>
@@ -814,7 +815,7 @@
 <span class="s2">.. only:: html</span>
 
 <span class="s2">  .. image:: /</span><span class="si">{thumbnail}</span>
-<span class="s2">    :alt:</span>
+<span class="s2">    :alt:</span><span class="si">{loading}</span>
 
 <span class="s2">  :doc:`</span><span class="si">{doc_name}</span><span class="s2">`</span>
 
@@ -896,6 +897,9 @@
     <span class="k">return</span> <span class="n">template</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
         <span class="n">intro</span><span class="o">=</span><span class="n">escape</span><span class="p">(</span><span class="n">intro</span><span class="p">),</span>
         <span class="n">thumbnail</span><span class="o">=</span><span class="n">thumb</span><span class="p">,</span>
+        <span class="n">loading</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">    :loading: lazy"</span>
+        <span class="k">if</span> <span class="s2">"loading"</span> <span class="ow">in</span> <span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">option_spec</span> <span class="ow">or</span> <span class="p">{})</span>
+        <span class="k">else</span> <span class="s2">""</span><span class="p">,</span>
         <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">,</span>
         <span class="n">doc_name</span><span class="o">=</span><span class="n">doc_name</span><span class="p">,</span>
         <span class="n">tags</span><span class="o">=</span><span class="n">tag_html_attr</span><span class="p">,</span>
